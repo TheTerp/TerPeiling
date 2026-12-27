@@ -19,13 +19,12 @@
   </header>
 
   <main id="inlog" hidden>
-    <form id="inlogformulier" class="formulier">
+    <div class="formulier">
       <h1>Inloggen</h1>
-      <label>E-mailadres <input type="email" id="email" autocomplete="username" required></label>
-      <label>Wachtwoord <input type="password" id="wachtwoord" autocomplete="current-password" required></label>
-      <button class="knop hoofdknop">Inloggen</button>
-      <p id="inlog-melding" class="fout"></p>
-    </form>
+      <p class="uitleg">Alleen de beheerder kan hier vragen maken en uitslagen bekijken.</p>
+      <button class="knop hoofdknop" id="inloggen">Inloggen met Google</button>
+      <p id="inlog-melding" class="fout" role="status"></p>
+    </div>
   </main>
 
   <main id="beheer" hidden>

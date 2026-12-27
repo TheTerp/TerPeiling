@@ -59,7 +59,12 @@ function maakFirebaseOpslag(gegevens) {
         }
       });
     },
-    inloggen: (email, wachtwoord) => inlog.signInWithEmailAndPassword(email, wachtwoord),
+    // Opent een venster van Google. Het wachtwoord komt dus nooit langs deze tool.
+    inloggen: function () {
+      const google = new firebase.auth.GoogleAuthProvider();
+      google.setCustomParameters({ prompt: "select_account" }); // laat altijd kiezen welk account
+      return inlog.signInWithPopup(google);
+    },
     uitloggen: () => inlog.signOut(),
 
     luisterVragen: bijWijziging =>

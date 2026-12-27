@@ -55,12 +55,12 @@ Firebase is een dienst van Google. Het gratis Spark-abonnement staat [100 verbin
 1. Maak een project op [console.firebase.google.com](https://console.firebase.google.com). Google Analytics is niet nodig.
 2. Maak een **Realtime Database**. Kies als locatie **Belgium (europe-west1)** en kies **Locked mode**.
 3. Open het tabblad **Rules**, vervang alles door de inhoud van `database.rules.json` en klik op **Publish**.
-4. Open **Authentication > Sign-in method** en zet **Email/Password** en **Anonymous** aan.
-5. Maak onder **Authentication > Users** een gebruiker voor jezelf, met een sterk wachtwoord.
+4. Open **Authentication > Sign-in method** en zet **Google** en **Anonymous** aan. Google is voor jou als beheerder, Anonymous is voor de deelnemers.
+5. Open **Authentication > Settings > Authorized domains** en voeg het adres van je site toe, bijvoorbeeld `theterp.github.io`.
 6. Voeg bij de projectinstellingen een **webapp** toe. Zet de gegevens die je krijgt in `js/instellingen.js`, op de plek van `null`. Controleer dat `databaseURL` erbij staat. Dat adres vind je anders bij je Realtime Database.
-7. Open `beheer.html` en log in. Je ziet dan een code. Voeg in de database onder **Data** dit toe: `beheerders`, daaronder jouw code, met de waarde `true` (geen tekst, maar een boolean). Laad de pagina opnieuw.
+7. Open `beheer.html` op je site en log in met Google. Je ziet dan een code. Iedereen met een Google-account kan inloggen, maar alleen wie in deze lijst staat is beheerder. Voeg in de database onder **Data** dit toe: `beheerders`, daaronder jouw code, met de waarde `true` (geen tekst, maar een boolean). Laad de pagina opnieuw.
 
-De `apiKey` in `instellingen.js` is geen wachtwoord en mag zichtbaar zijn. De regels in `database.rules.json` beschermen je gegevens. Zet je wachtwoord nooit in de code.
+De `apiKey` in `instellingen.js` is geen wachtwoord en mag zichtbaar zijn. De regels in `database.rules.json` beschermen je gegevens.
 
 ### 2. De website (GitHub Pages)
 

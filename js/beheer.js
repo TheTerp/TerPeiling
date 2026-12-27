@@ -148,13 +148,20 @@ function toonToegang(status) {
   }
 }
 
-zoek("#inlogformulier").onsubmit = async function (gebeurtenis) {
-  gebeurtenis.preventDefault();
+// Wat er mis kan gaan bij het inloggen, met de foutcodes die Firebase gebruikt.
+const INLOGFOUTEN = {
+  "auth/popup-closed-by-user": "Het inlogvenster is gesloten voordat je klaar was.",
+  "auth/popup-blocked": "Je browser hield het inlogvenster tegen. Sta pop-ups toe voor deze site.",
+  "auth/unauthorized-domain": "Zet dit adres in Firebase bij Authorized domains: " + location.hostname,
+  "auth/operation-not-allowed": "Zet Google aan in Firebase bij Authentication > Sign-in method."
+};
+
+zoek("#inloggen").onclick = async function () {
   zoek("#inlog-melding").textContent = "";
   try {
-    await opslag.inloggen(zoek("#email").value, zoek("#wachtwoord").value);
+    await opslag.inloggen();
   } catch (fout) {
-    zoek("#inlog-melding").textContent = "Inloggen is niet gelukt. Controleer je e-mailadres en wachtwoord.";
+    zoek("#inlog-melding").textContent = INLOGFOUTEN[fout.code] || "Inloggen is niet gelukt: " + fout.message;
   }
 };
 zoek("#uitloggen").onclick = async function () {
