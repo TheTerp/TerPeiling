@@ -1,4 +1,4 @@
-# Terpeiling
+# TerPeiling
 
 Een eigen stemtool voor live sessies. Jij zet een vraag op het grote scherm, deelnemers antwoorden op hun telefoon en de uitslag verschijnt meteen.
 

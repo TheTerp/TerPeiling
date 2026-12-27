@@ -3,7 +3,7 @@
 
 const INSTELLINGEN = {
   // De naam die bovenaan de schermen staat.
-  naam: "Terpeiling",
+  naam: "TerPeiling",
 
   // Zolang hier null staat, draait de tool in demomodus:
   // alles blijft dan in je eigen browser en telefoons kunnen niet meedoen.
