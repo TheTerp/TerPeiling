@@ -5,17 +5,17 @@ const INSTELLINGEN = {
   // De naam die bovenaan de schermen staat.
   naam: "TerPeiling",
 
-  // Zolang hier null staat, draait de tool in demomodus:
-  // alles blijft dan in je eigen browser en telefoons kunnen niet meedoen.
+  // De gegevens van je Firebase-project. Deze mogen openbaar zijn:
+  // de regels in database.rules.json bepalen wie wat mag.
   //
-  // Voor echt gebruik vervang je null door de gegevens uit Firebase (zie README.md):
-  //
-  // firebase: {
-  //   apiKey: "...",
-  //   authDomain: "...",
-  //   databaseURL: "...",
-  //   projectId: "...",
-  //   appId: "..."
-  // }
-  firebase: null
+  // Wil je in demomodus testen? Zet dan tijdelijk: firebase: null
+  firebase: {
+    apiKey: "AIzaSyB_0LnIJbskSNofeTt7qq2QTqWZ2uxE91s",
+    authDomain: "terpeiling.firebaseapp.com",
+    databaseURL: "https://terpeiling-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "terpeiling",
+    storageBucket: "terpeiling.firebasestorage.app",
+    messagingSenderId: "748388125282",
+    appId: "1:748388125282:web:25d8bab0d53ab8f227df3b"
+  }
 };

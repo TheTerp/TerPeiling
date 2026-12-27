@@ -4,12 +4,13 @@ Een eigen stemtool voor live sessies. Jij zet een vraag op het grote scherm, dee
 
 Er zijn vier soorten vragen: woordwolk, meerkeuze, schaal van 1 tot 5 en open antwoord.
 
-## Meteen proberen (demomodus)
+## Proberen in demomodus
 
 1. Klik op GitHub op **Code > Download ZIP** en pak het bestand uit.
-2. Dubbelklik op `beheer.html`.
-3. Klik op **Presentatiescherm openen** en start met vraag 1.
-4. Open het stemscherm in een paar tabbladen. Elk tabblad telt als een andere deelnemer.
+2. Zet in `js/instellingen.js` van die kopie `firebase: null` op de plek van het hele blok `firebase: { ... }`.
+3. Dubbelklik op `beheer.html`.
+4. Klik op **Presentatiescherm openen** en start met vraag 1.
+5. Open het stemscherm in een paar tabbladen. Elk tabblad telt als een andere deelnemer.
 
 In demomodus blijft alles in je eigen browser. Telefoons kunnen dan nog niet meedoen.
 
@@ -57,7 +58,7 @@ Firebase is een dienst van Google. Het gratis Spark-abonnement staat [100 verbin
 3. Open het tabblad **Rules**, vervang alles door de inhoud van `database.rules.json` en klik op **Publish**.
 4. Open **Authentication > Sign-in method** en zet **Google** en **Anonymous** aan. Google is voor jou als beheerder, Anonymous is voor de deelnemers.
 5. Open **Authentication > Settings > Authorized domains** en voeg het adres van je site toe, bijvoorbeeld `theterp.github.io`.
-6. Voeg bij de projectinstellingen een **webapp** toe. Zet de gegevens die je krijgt in `js/instellingen.js`, op de plek van `null`. Controleer dat `databaseURL` erbij staat. Dat adres vind je anders bij je Realtime Database.
+6. Voeg bij de projectinstellingen een **webapp** toe. Zet de gegevens die je krijgt in `js/instellingen.js`, in het blok `firebase`. Controleer dat `databaseURL` erbij staat. Dat adres vind je anders bij je Realtime Database.
 7. Open `beheer.html` op je site en log in met Google. Je ziet dan een code. Iedereen met een Google-account kan inloggen, maar alleen wie in deze lijst staat is beheerder. Voeg in de database onder **Data** dit toe: `beheerders`, daaronder jouw code, met de waarde `true` (geen tekst, maar een boolean). Laad de pagina opnieuw.
 
 De `apiKey` in `instellingen.js` is geen wachtwoord en mag zichtbaar zijn. De regels in `database.rules.json` beschermen je gegevens.
