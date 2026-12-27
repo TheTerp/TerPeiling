@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Presentatie</title>
+  <link rel="stylesheet" href="css/stijl.css">
+</head>
+<body class="presentatiepagina">
+  <main id="geen-toegang" hidden>
+    <h1>Log eerst in</h1>
+    <p>Dit scherm is alleen voor de beheerder. <a href="beheer.html">Ga naar beheer</a></p>
+  </main>
+
+  <main id="podium" hidden>
+    <h1 id="vraag"></h1>
+    <div id="uitslag"></div>
+    <aside>
+      <div id="qr"></div>
+      <a id="adres" target="_blank" rel="noopener"></a>
+      <span class="demo-label" hidden>Demomodus</span>
+    </aside>
+    <footer>
+      <span id="aantal"></span>
+      <div class="knoppen">
+        <button class="knop" id="vorige">Vorige</button>
+        <button class="knop" id="volgende">Volgende</button>
+        <button class="knop" id="verberg">Uitslag verbergen</button>
+        <button class="knop" id="sluit">Vraag sluiten</button>
+        <button class="knop" id="volscherm">Volledig scherm</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="lib/qrcode.js"></script>
+  <script src="lib/firebase-app-compat.js"></script>
+  <script src="lib/firebase-auth-compat.js"></script>
+  <script src="lib/firebase-database-compat.js"></script>
+  <script src="js/instellingen.js"></script>
+  <script src="js/hulp.js"></script>
+  <script src="js/opslag-demo.js"></script>
+  <script src="js/opslag-firebase.js"></script>
+  <script src="js/opslag.js"></script>
+  <script src="js/woordwolk.js"></script>
+  <script src="js/presentatie.js"></script>
+</body>
+</html>

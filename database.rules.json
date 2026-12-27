@@ -1,0 +1,34 @@
+{
+  "rules": {
+    "beheerders": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "vragen": {
+      ".read": "auth != null && root.child('beheerders').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('beheerders').child(auth.uid).val() === true",
+      "$vraagId": {
+        ".read": "auth != null && root.child('actief').val() === $vraagId"
+      }
+    },
+    "actief": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('beheerders').child(auth.uid).val() === true"
+    },
+    "stemmen": {
+      ".read": "auth != null && root.child('beheerders').child(auth.uid).val() === true",
+      "$vraagId": {
+        ".write": "auth != null && !newData.exists() && root.child('beheerders').child(auth.uid).val() === true",
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid && root.child('actief').val() === $vraagId",
+          ".validate": "newData.hasChildren(['0'])",
+          "$nummer": {
+            ".validate": "$nummer.matches(/^[0-2]$/) && ((newData.isNumber() && newData.val() >= 0 && newData.val() <= 7) || (newData.isString() && newData.val().length > 0 && newData.val().length <= 200))"
+          }
+        }
+      }
+    }
+  }
+}

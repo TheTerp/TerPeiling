@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Beheer</title>
+  <link rel="stylesheet" href="css/stijl.css">
+</head>
+<body class="beheerpagina">
+  <header>
+    <strong id="naam"></strong>
+    <span class="demo-label" hidden>Demomodus: alles blijft in deze browser</span>
+    <nav>
+      <a class="knop hoofdknop" href="presentatie.html" target="_blank" rel="noopener">Presentatiescherm openen</a>
+      <a class="knop" href="index.html" target="_blank" rel="noopener">Stemscherm openen</a>
+      <button class="knop" id="uitloggen" hidden>Uitloggen</button>
+    </nav>
+  </header>
+
+  <main id="inlog" hidden>
+    <form id="inlogformulier" class="formulier">
+      <h1>Inloggen</h1>
+      <label>E-mailadres <input type="email" id="email" autocomplete="username" required></label>
+      <label>Wachtwoord <input type="password" id="wachtwoord" autocomplete="current-password" required></label>
+      <button class="knop hoofdknop">Inloggen</button>
+      <p id="inlog-melding" class="fout"></p>
+    </form>
+  </main>
+
+  <main id="beheer" hidden>
+    <section>
+      <h1>Vragen</h1>
+      <div id="lijst"></div>
+    </section>
+
+    <form id="formulier" class="formulier">
+      <h2 id="formulier-titel">Nieuwe vraag</h2>
+      <label>Soort vraag <select id="soort"></select></label>
+      <label>Vraag <textarea id="tekst" maxlength="150" required></textarea></label>
+      <div id="keuze-velden">
+        <label>Opties, elke optie op een eigen regel <textarea id="opties" rows="5"></textarea></label>
+      </div>
+      <div id="schaal-velden">
+        <label>Wat betekent 1? <input id="links" maxlength="40" placeholder="Bijvoorbeeld: helemaal oneens"></label>
+        <label>Wat betekent 5? <input id="rechts" maxlength="40" placeholder="Bijvoorbeeld: helemaal eens"></label>
+      </div>
+      <p id="wis-waarschuwing" class="uitleg" hidden>Verander je de soort of de opties, dan worden de stemmen op deze vraag gewist.</p>
+      <p id="melding" class="fout" role="status"></p>
+      <div class="knoppen">
+        <button class="knop hoofdknop">Opslaan</button>
+        <button class="knop" type="button" id="annuleren" hidden>Annuleren</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="lib/firebase-app-compat.js"></script>
+  <script src="lib/firebase-auth-compat.js"></script>
+  <script src="lib/firebase-database-compat.js"></script>
+  <script src="js/instellingen.js"></script>
+  <script src="js/hulp.js"></script>
+  <script src="js/opslag-demo.js"></script>
+  <script src="js/opslag-firebase.js"></script>
+  <script src="js/opslag.js"></script>
+  <script src="js/beheer.js"></script>
+</body>
+</html>
